@@ -1,0 +1,41 @@
+# Data loading module config — used by run_data_loading.py
+# Only the sections needed for Snowflake data ingestion.
+
+# Snowflake connection settings
+# Override sensitive values with environment variables:
+#   SNOWFLAKE_ACCOUNT, SNOWFLAKE_USER, SNOWFLAKE_PASSWORD, SNOWFLAKE_ROLE
+snowflake:
+  account: ""              # e.g. myorg-myaccount
+  user: ""                 # Snowflake username
+  password: ""             # Leave blank to use env var SNOWFLAKE_PASSWORD
+  authenticator: ""        # Set to "externalbrowser" for SSO
+  warehouse: ""            # e.g. COMPUTE_WH
+  database: "DB_BI_P_EDW"
+  schema: "CCBCC_RCT_SELFSERVICE"
+  role: ""
+
+# Data source
+data_source:
+  table: "RNA_RCT_TMT_INVOICE_DATA_MART_5YEARS"
+  key_columns:
+    - "Profit Center"
+  amount_column: "Actual"
+  date_column: "Year Period"
+  date_format: "year_period"
+
+# Delta loading (incremental extraction)
+delta_loading:
+  enabled: true
+  checkpoint_column: "Year Period"   # Column used to track last loaded value
+  checkpoint_file: "data/delta_checkpoint.json"
+
+# Output
+output:
+  results_path: "results/"
+  raw_data_file: "results/raw_data.csv"
+
+# Logging
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/rct_forecast.log"

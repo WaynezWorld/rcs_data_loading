@@ -1,0 +1,9 @@
+# Requirements for rcs_data_loading
+pandas>=1.5.0
+numpy>=1.24.0
+pyyaml>=6.0
+python-dotenv>=1.0.0
+snowflake-connector-python>=3.0.0
+sqlalchemy>=1.4.0
+# Optional — for faster Arrow-based data transfer from Snowflake
+# pyarrow>=12.0.0
